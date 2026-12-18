@@ -143,13 +143,13 @@
 
 <script>
 const prizes = [
-  { name: '🧧 大红包', color: '#e74c3c' },
-  { name: '💰 888元', color: '#d35400' },
-  { name: '🏆 一等奖', color: '#c0392b' },
-  { name: '🎁 小礼物', color: '#e67e22' },
-  { name: '🍊 金桔果', color: '#d35400' },
-  { name: '✨ 谢谢参与', color: '#c0392b' },
-  { name: '🧨 鞭炮一串', color: '#e74c3c' }
+  { name: '🧧 你好', color: '#e74c3c' },
+  { name: '💰 666', color: '#d35400' },
+  { name: '🏆 我是你爸爸', color: '#c0392b' },
+  { name: '🎁 降准降息物', color: '#e67e22' },
+  { name: '🍊 浙江嘉兴桔果', color: '#d35400' },
+  { name: '✨ 浙江嘉兴谢参与', color: '#c0392b' },
+  { name: '🧨 鞭简直今早上一串', color: '#e74c3c' }
 ];
 
 // 画转盘
