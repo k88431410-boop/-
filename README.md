@@ -1,198 +1,129 @@
-
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>恭喜发财 · 幸运转盘</title>
+<title>吴大帅请选择</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  
+  * { box-sizing: border-box; }
   body {
+    margin: 0;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #c0392b, #e74c3c, #c0392b);
-    font-family: 'Microsoft YaHei', sans-serif;
-    overflow: hidden;
+    background: #15152b;
+    color: #fff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 30px 10px;
   }
-
-  h1 {
-    color: #f1c40f;
-    font-size: 36px;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
-    margin-bottom: 10px;
-  }
-
-  .wheel-container {
+  h1 { margin: 0 0 20px; }
+  .box {
     position: relative;
     width: 320px;
     height: 320px;
+    margin: 0 auto;
   }
-
-  .wheel {
+  #wheel {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    border: 8px solid #f1c40f;
-    box-shadow: 0 0 30px rgba(241,196,15,0.5);
+    border: 8px solid #ffd700;
     transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-    position: relative;
-    overflow: hidden;
   }
-
-  .sector {
-    position: absolute;
-    width: 50%;
-    height: 50%;
-    transform-origin: bottom right;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 30px;
-    padding-bottom: 15px;
-  }
-
-  .sector span {
-    color: #fff;
-    font-weight: bold;
-    font-size: 13px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-    transform: rotate(-45deg);
-    white-space: nowrap;
-  }
-
   .pointer {
     position: absolute;
-    top: -15px;
+    top: -8px;
     left: 50%;
     transform: translateX(-50%);
     width: 0;
     height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-bottom: 35px solid #f1c40f;
-    z-index: 10;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 40px solid #ff3b30;
+    z-index: 2;
   }
-
-  .center-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #f1c40f, #d35400);
-    border: 4px solid #fff;
-    color: #fff;
-    font-size: 16px;
-    font-weight: bold;
+  button {
+    margin-top: 28px;
+    padding: 14px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 999px;
+    background: #ff3b30;
+    color: white;
     cursor: pointer;
-    z-index: 10;
   }
-
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.7);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
-
-  .modal-overlay.show { display: flex; }
-
-  .modal {
-    background: linear-gradient(135deg, #c0392b, #d35400);
-    border: 3px solid #f1c40f;
-    border-radius: 20px;
-    padding: 40px;
-    text-align: center;
-  }
-
-  .modal h2 { color: #f1c40f; font-size: 24px; }
-  .modal .prize-name { color: #fff; font-size: 22px; margin: 15px 0; font-weight: bold; }
-  .modal button {
-    background: #f1c40f; color: #c0392b;
-    border: none; padding: 12px 30px; border-radius: 25px;
-    font-size: 16px; font-weight: bold; cursor: pointer;
+  #result {
+    margin-top: 16px;
+    font-size: 22px;
+    color: #ffd700;
+    min-height: 30px;
   }
 </style>
 </head>
 <body>
-
-<h1>🧧 恭喜发财 🧧</h1>
-
-<div class="wheel-container">
-  <div class="pointer"></div>
-  <div class="wheel" id="wheel"></div>
-  <button class="center-btn" id="spinBtn" onclick="spin()">抽奖</button>
-</div>
-
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <h2>🎊 恭喜发财 🎊</h2>
-    <div class="prize-name" id="prizeName"></div>
-    <p style="color:#fff">新年快乐，万事如意！</p>
-    <button onclick="closeModal()">再来一次</button>
+  <h1>吴将军选择令</h1>
+  <div class="box">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="320" height="320"></canvas>
   </div>
-</div>
-
+  <br>
+  <button id="btn">开始急急如令令</button>
+  <div id="result"></div>
 <script>
-const prizes = [
-  { name: '🧧 你好', color: '#e74c3c' },
-  { name: '💰 666', color: '#d35400' },
-  { name: '🏆 我是你爸爸', color: '#c0392b' },
-  { name: '🎁 降准降息物', color: '#e67e22' },
-  { name: '🍊 浙江嘉兴桔果', color: '#d35400' },
-  { name: '✨ 浙江嘉兴谢参与', color: '#c0392b' },
-  { name: '🧨 鞭简直今早上一串', color: '#e74c3c' }
-];
-
-// 画转盘
-const wheel = document.getElementById('wheel');
-const sliceAngle = 360 / prizes.length;
-
-prizes.forEach((prize, i) => {
-  const sector = document.createElement('div');
-  sector.className = 'sector';
-  sector.style.transform = `rotate(${i * sliceAngle}deg)`;
-  sector.style.background = `conic-gradient(${prize.color} 0deg ${sliceAngle}deg, transparent ${sliceAngle}deg)`;
-  
-  const span = document.createElement('span');
-  span.textContent = prize.name;
-  sector.appendChild(span);
-  wheel.appendChild(sector);
-});
-
-let spinning = false;
-let currentRotate = 0;
-
-function spin() {
-  if (spinning) return;
-  spinning = true;
-  
-  const prizeIndex = Math.floor(Math.random() * prizes.length);
-  const extraRounds = 5 * 360;
-  const targetAngle = 360 - (prizeIndex * sliceAngle + sliceAngle / 2);
-  currentRotate += extraRounds + targetAngle;
-  
-  wheel.style.transform = `rotate(${currentRotate}deg)`;
-  
-  setTimeout(() => {
-    spinning = false;
-    document.getElementById('prizeName').textContent = prizes[prizeIndex].name;
-    document.getElementById('modal').classList.add('show');
-  }, 4200);
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('show');
-}
+  // 修改这里可以改奖品
+  const prizes = ["小喝", "大喝", "差不多就好", "爽起来", "喝大醉", "喝小醉", "再来一次", "甩子给它摇下去"];
+  const colors = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#1a535c", "#ff9f1c", "#2ec4b6", "#e71d36", "#3a0ca3"];
+  const canvas = document.getElementById("wheel");
+  const ctx = canvas.getContext("2d");
+  const n = prizes.length;
+  const arc = (2 * Math.PI) / n;
+  function drawWheel() {
+    for (let i = 0; i < n; i++) {
+      const start = i * arc - Math.PI / 2;
+      ctx.beginPath();
+      ctx.moveTo(160, 160);
+      ctx.arc(160, 160, 152, start, start + arc);
+      ctx.closePath();
+      ctx.fillStyle = colors[i];
+      ctx.fill();
+      ctx.save();
+      ctx.translate(160, 160);
+      ctx.rotate(start + arc / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText(prizes[i], 135, 5);
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(160, 160, 34, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+  }
+  drawWheel();
+  let spinning = false;
+  let currentDeg = 0;
+  const btn = document.getElementById("btn");
+  const resultEl = document.getElementById("result");
+  btn.onclick = function () {
+    if (spinning) return;
+    spinning = true;
+    btn.disabled = true;
+    resultEl.textContent = "";
+    const index = Math.floor(Math.random() * n);
+    const extra = 360 * 6;
+    const target = 360 - (index * 360 / n);
+    currentDeg += extra + (target - (currentDeg % 360));
+    canvas.style.transform = `rotate(${currentDeg}deg)`;
+    setTimeout(() => {
+      resultEl.textContent = "🎉 抽到：" + prizes[index];
+      spinning = false;
+      btn.disabled = false;
+    }, 4000);
+  };
 </script>
 </body>
 </html>
-
