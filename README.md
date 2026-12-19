@@ -2,7 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>吴大帅请选择</title>
+<title>嘉文请选择</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -63,7 +63,7 @@
 </style>
 </head>
 <body>
-  <h1>吴将军选择令</h1>
+  <h1>嘉文老板选择令</h1>
   <div class="box">
     <div class="pointer"></div>
     <canvas id="wheel" width="320" height="320"></canvas>
@@ -73,7 +73,7 @@
   <div id="result"></div>
 <script>
   // 修改这里可以改奖品
-  const prizes = ["小喝", "大喝", "差不多就好", "爽起来", "喝大醉", "喝小醉", "再来一次", "甩子给它摇下去"];
+  const prizes = ["早点睡。", "吃包子。", "再来一次", "重新摇摆", "晚一点睡。", "不要睡", "再来一次", "确认吃包子。"];
   const colors = ["#ff6b6b", "#4ecdc4", "#ffe66d", "#1a535c", "#ff9f1c", "#2ec4b6", "#e71d36", "#3a0ca3"];
   const canvas = document.getElementById("wheel");
   const ctx = canvas.getContext("2d");
